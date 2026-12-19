@@ -1,0 +1,67 @@
+Count Set Bits in 1 to n
+
+Given a number n. Return the total count of set bits for all numbers from 1 to n (both inclusive).
+
+Examples :
+
+Input: n = 4
+Output: 5
+Explanation: For numbers from 1 to 4. for 1: 0 0 1 => 1 set bit, for 2: 0 1 0 => 1 set bit, for 3: 0 1 1 => 2 set bits, for 4: 1 0 0 => 1 set bit. Therefore, the total set bits are 5.
+
+Input: n = 17
+Output: 35
+Explanation: From numbers 1 to 17(both inclusive), the total number of set bits are 35.
+
+
+Code sample - 
+class Solution {
+    public static int countSetBits(int n) {
+        // code here
+        if(n==0){
+            return 0;
+        }
+        
+        int p = Integer.highestOneBit(n);
+        int x = Integer.numberOfTrailingZeros(p);
+        
+        // System.out.println(x + " " + p);
+        int bitsTill2x = x*(p >> 1);
+        
+        int msbBits = n-p +1;
+        
+        // System.out.println(bitsTill2x + "  "+ msbBits);
+        
+        return bitsTill2x + msbBits + countSetBits(n-p);
+        
+        
+    }
+}
+/*
+1 2 3 4 5 6 7 8 9 10 
+1 1 2 1 2 2 3 1 2 
+
+So for n = 9 (covers all values from 2 - 9)
+ Iteration 1  n = 9
+ 
+ p = 8 i.e. 2^3
+ x = 3
+ 
+ bitsTill2x = 3 * (4) = 12
+ 
+ msbBits = 2
+ 
+ count = 14
+ 
+ Iteration 2 -(covers only 1)
+ n = 1
+ 
+ p = 1
+ x = 0
+ 
+ bitsTill2x = 0 and msbBits = 1
+ 
+ so count 1
+ 
+ Final answer = 15
+
+*/
